@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+squad_titan.sqlite3
+squad_titan.sqlite3-*
+project_documents/
