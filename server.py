@@ -20,8 +20,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parent
-DB_PATH = Path(os.getenv("SQUAD_DB_PATH", str(ROOT / "squad_titan.sqlite3")))
-DOCS_DIR = ROOT / "project_documents"
+ON_VERCEL = os.getenv("VERCEL") == "1"
+DEFAULT_DATA_DIR = Path("/tmp/squad-titan") if ON_VERCEL else ROOT
+DATA_DIR = Path(os.getenv("SQUAD_DATA_DIR", str(DEFAULT_DATA_DIR)))
+DB_PATH = Path(os.getenv("SQUAD_DB_PATH", str(DATA_DIR / "squad_titan.sqlite3")))
+DOCS_DIR = Path(os.getenv("SQUAD_DOCUMENTS_DIR", str(DATA_DIR / "project_documents")))
 MAX_UPLOAD = 12 * 1024 * 1024
 ALLOWED_EXTENSIONS = {".pdf", ".pptx", ".docx", ".txt", ".png", ".jpg", ".jpeg"}
 STAGES = [

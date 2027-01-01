@@ -21,7 +21,11 @@ A responsive Squad Titan public site and a small FastAPI project workspace. The 
 
 4. Open `http://127.0.0.1:8000` for the public website or `http://127.0.0.1:8000/workspace` for the sign-in page. Sign in as `admin` or `member` with the corresponding password.
 
-The API creates a local SQLite database (`squad_titan.sqlite3`) and document folder (`project_documents`) on first launch. Set `SQUAD_DB_PATH` to choose a different database file. These generated data files are intentionally kept out of source control. Credentials are not included in the project; the server rejects sign-in until both role passwords have been configured.
+The API creates a local SQLite database (`squad_titan.sqlite3`) and document folder (`project_documents`) on first launch. Set `SQUAD_DB_PATH` to choose a different database file, or `SQUAD_DATA_DIR` to choose their common directory. These generated data files are intentionally kept out of source control. Credentials are not included in the project; the server rejects sign-in until both role passwords have been configured.
+
+## Vercel
+
+Vercel detects the FastAPI `app` in `server.py` from `requirements.txt`. On Vercel, the app puts its SQLite database and uploaded documents under `/tmp/squad-titan`, because the deployment bundle is read-only. Vercel's temporary filesystem does not provide durable storage: data may disappear when a function instance is replaced and is not shared reliably across instances. Use a managed database and durable object storage before relying on workspace data in production. Configure `SQUAD_ADMIN_PASSWORD` and `SQUAD_MEMBER_PASSWORD` in the Vercel project's environment variables to enable workspace sign-in.
 
 ## Workspace access
 
